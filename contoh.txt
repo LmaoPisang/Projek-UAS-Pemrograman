@@ -1,0 +1,4 @@
+<url>http://contoh.com/berita1</url><title>Banda Aceh Hari Ini</title><body>Banda Aceh adalah kota yang indah, kota yang ramai! Kota ini punya 3 pasar besar dan pasar ikan.</body>
+<url>http://contoh.com/berita2</url><title>Kopi Gayo</title><body>Kopi Gayo terkenal di Aceh. Kopi ini dijual ke Banda Aceh, Medan, dan Jakarta pada tahun 2026.</body>
+<url>http://contoh.com/berita3</url><title>Pasar Ikan Ramai</title><body>PASAR IKAN selalu ramai setiap pagi. Pasar ikan menjual ikan segar, udang, dan kepiting. Aceh punya pasar yang besar.</body>
+<url>http://contoh.com/berita4</url><title>Alamak</title><body>Alamak, alamat itu jauh! Alamat rumah dan alamak kota. Aceh dan Jakarta. Pagi hari, kota sepi.</body>
