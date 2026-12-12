@@ -97,6 +97,8 @@ int bacaBinary(
 )
 {
     FILE *file;
+    KelompokAbjad bufferKelompok[ABJAD];
+    int totalSementara = 0;
     int i, j;
     int panjang;
     int jumlahTotal = 0;
@@ -114,14 +116,14 @@ int bacaBinary(
         return 0;
     }
 
-    if (fread(totalKataUnik, sizeof(int), 1, file) != 1)
+    if (fread(&totalSementara, sizeof(int), 1, file) != 1)
     {
         fclose(file);
         return 0;
     }
 
-    if (*totalKataUnik < 0 ||
-        *totalKataUnik > ABJAD * MAX_KATA_PER_ABJAD)
+    if (totalSementara < 0 ||
+        totalSementara > ABJAD * MAX_KATA_PER_ABJAD)
     {
         fclose(file);
         return 0;
@@ -129,31 +131,34 @@ int bacaBinary(
 
     for (i = 0; i < ABJAD; i++)
     {
-        if (fread(&kelompok[i].abjad, sizeof(char), 1, file) != 1 ||
-            fread(&kelompok[i].jumlahKata, sizeof(int), 1, file) != 1)
+        bufferKelompok[i].abjad = (char)('a' + i);
+        bufferKelompok[i].jumlahKata = 0;
+
+        if (fread(&bufferKelompok[i].abjad, sizeof(char), 1, file) != 1 ||
+            fread(&bufferKelompok[i].jumlahKata, sizeof(int), 1, file) != 1)
         {
             fclose(file);
             return 0;
         }
 
-        if (kelompok[i].abjad != 'a' + i)
+        if (bufferKelompok[i].abjad != 'a' + i)
         {
             fclose(file);
             return 0;
         }
 
-        if (kelompok[i].jumlahKata < 0 ||
-            kelompok[i].jumlahKata > MAX_KATA_PER_ABJAD)
+        if (bufferKelompok[i].jumlahKata < 0 ||
+            bufferKelompok[i].jumlahKata > MAX_KATA_PER_ABJAD)
         {
             fclose(file);
             return 0;
         }
 
-        jumlahTotal += kelompok[i].jumlahKata;
+        jumlahTotal += bufferKelompok[i].jumlahKata;
 
-        for (j = 0; j < kelompok[i].jumlahKata; j++)
+        for (j = 0; j < bufferKelompok[i].jumlahKata; j++)
         {
-            Kata *data = &kelompok[i].daftarKata[j];
+            Kata *data = &bufferKelompok[i].daftarKata[j];
 
             if (fread(&panjang, sizeof(int), 1, file) != 1)
             {
@@ -179,7 +184,7 @@ int bacaBinary(
 
             data->kata[panjang] = '\0';
 
-            if (data->kata[0] != kelompok[i].abjad)
+            if (data->kata[0] != bufferKelompok[i].abjad)
             {
                 fclose(file);
                 return 0;
@@ -199,7 +204,7 @@ int bacaBinary(
         }
     }
 
-    if (jumlahTotal != *totalKataUnik)
+    if (jumlahTotal != totalSementara)
     {
         fclose(file);
         return 0;
@@ -221,6 +226,9 @@ int bacaBinary(
     {
         return 0;
     }
+
+    memcpy(kelompok, bufferKelompok, sizeof(bufferKelompok));
+    *totalKataUnik = totalSementara;
 
     printf("Data berhasil dibaca dari file binary.\n");
 
