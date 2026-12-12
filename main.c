@@ -215,10 +215,10 @@ int main(void)
                 int n = 0;
                 int i, j;
 
-                printf("Masukkan jumlah kata yang ditampilkan per kelompok (1-20): ");
-                if (scanf("%d", &n) != 1 || n < 1 || n > 20)
+                printf("Masukkan jumlah kata yang ditampilkan per kelompok (1-%d): ", BATAS_N_OPSI_2);
+                if (scanf("%d", &n) != 1 || n < 1 || n > BATAS_N_OPSI_2)
                 {
-                    printf("Nilai N harus berada di antara 1 sampai 20.\n");
+                    printf("Nilai N harus berada di antara 1 sampai %d.\n", BATAS_N_OPSI_2);
                     bersihkanBufferInput();
                     break;
                 }
@@ -361,7 +361,7 @@ int main(void)
                         printf("Gagal memproses file teks baru. Mengembalikan nama file teks ke '%s'.\n",
                                namaFileTeksLama);
                         strcpy(namaFileTeks, namaFileTeksLama);
-                        memcpy(kelompok, cadanganKelompok, sizeof(kelompok));
+                        memcpy(kelompok, cadanganKelompok, sizeof(cadanganKelompok));
                         totalKataUnik = cadanganTotal;
                     }
                     else
